@@ -1,0 +1,84 @@
+{
+  "savedAt": "2026-05-24T10:45:08Z",
+  "leaderboard": [
+    {
+      "key": "persista",
+      "name": "PersistA",
+      "matches": 1,
+      "wins": 1,
+      "losses": 0,
+      "draws": 0,
+      "bestScore": 6
+    },
+    {
+      "key": "persistb",
+      "name": "PersistB",
+      "matches": 1,
+      "wins": 0,
+      "losses": 1,
+      "draws": 0,
+      "bestScore": 6
+    },
+    {
+      "key": "historyalpha",
+      "name": "HistoryAlpha",
+      "matches": 1,
+      "wins": 1,
+      "losses": 0,
+      "draws": 0,
+      "bestScore": 6
+    },
+    {
+      "key": "historybeta",
+      "name": "HistoryBeta",
+      "matches": 1,
+      "wins": 0,
+      "losses": 1,
+      "draws": 0,
+      "bestScore": 6
+    }
+  ],
+  "recentMatches": [
+    {
+      "id": "9PPGD-1779605472320",
+      "endedAt": "2026-05-24T06:51:12.320Z",
+      "roomCode": "9PPGD",
+      "mapName": "暮沙峡谷",
+      "sizeLabel": "远征走廊 46 x 26",
+      "resultText": "HistoryAlpha 获胜，对手离开了比赛",
+      "winner": "alpha",
+      "players": [
+        {
+          "slotKey": "alpha",
+          "name": "HistoryAlpha",
+          "score": 6
+        },
+        {
+          "slotKey": "beta",
+          "name": "HistoryBeta",
+          "score": 6
+        }
+      ]
+    },
+    {
+      "id": "MX9P8-1779600952524",
+      "roomCode": "MX9P8",
+      "mapName": "极光回路",
+      "sizeLabel": "战术竞技场 40 x 24",
+      "resultText": "PersistA 获胜，对手离开了比赛",
+      "winner": "alpha",
+      "players": [
+        {
+          "slotKey": "alpha",
+          "name": "PersistA",
+          "score": 6
+        },
+        {
+          "slotKey": "beta",
+          "name": "PersistB",
+          "score": 6
+        }
+      ]
+    }
+  ]
+}

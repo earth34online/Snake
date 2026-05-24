@@ -1,0 +1,12 @@
+{
+  "name": "dragon-snake-web",
+  "version": "2.0.0",
+  "private": true,
+  "description": "纯网页端大地图双人贪吃蛇，后端使用 Python。",
+  "author": "OpenAI Codex",
+  "scripts": {
+    "start": "python server.py",
+    "dev": "python server.py",
+    "web": "python server.py"
+  }
+}

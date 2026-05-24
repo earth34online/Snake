@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python server.py)",
+      "Bash(timeout 3)",
+      "Bash(curl -s http://localhost:3000/)",
+      "Bash(curl -s -X POST http://localhost:3000/api/session)",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('ok:', d.get\\('ok'\\), 'presets:', bool\\(d.get\\('presets'\\)\\)\\)\")",
+      "Bash(curl -s http://localhost:3000/app.js)",
+      "Bash(node --check public/app.js)",
+      "Bash(python -c \"import snakeCore; print\\('snakeCore OK, styles:', list\\(snakeCore.snakeStyles.keys\\(\\)\\)\\)\")",
+      "Bash(node *)",
+      "Bash(python -c \"import snakeCore; print\\('OK:', list\\(snakeCore.snakeStyles.keys\\(\\)\\)\\)\")",
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "Bash(python -c \"import sys; sys.path.insert\\(0, r'C:\\\\Users\\\\Excalibur\\\\Desktop\\\\Course\\\\Course Project\\\\Snake'\\); import snakeCore; print\\('OK'\\)\")",
+      "WebFetch(domain:opengameart.org)",
+      "Bash(python *)"
+    ]
+  }
+}

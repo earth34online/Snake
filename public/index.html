@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>双龙戏珠</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="introScreen" class="intro-screen">
+      <div class="intro-ring ring-a"></div>
+      <div class="intro-ring ring-b"></div>
+      <div class="intro-ring ring-c"></div>
+      <div class="intro-ribbon ribbon-a"></div>
+      <div class="intro-ribbon ribbon-b"></div>
+      <div class="intro-shell">
+        <p class="eyebrow">双龙入局</p>
+        <h1>
+          <span>双龙</span>
+          <span>戏珠</span>
+        </h1>
+        <p class="intro-copy">片头会自动转入选界面。</p>
+        <button id="skipIntroBtn" class="sr-only" type="button">跳过</button>
+      </div>
+    </div>
+
+    <main id="homeScreen" class="home-screen">
+      <div class="ambient ambient-a"></div>
+      <div class="ambient ambient-b"></div>
+      <div class="ambient ambient-c"></div>
+
+      <section class="hero-panel panel">
+        <div class="hero-copy">
+          <h1>双龙戏珠</h1>
+          <div class="mode-switch">
+            <button id="singleModeBtn" class="mode-chip is-active" type="button">单人练习</button>
+            <button id="duoModeBtn" class="mode-chip" type="button">双人对战</button>
+          </div>
+          <p id="modeDescription" class="hero-text"></p>
+        </div>
+        <div class="hero-stage panel inset-panel">
+          <div class="stage-topline">
+            <span id="roomCodeText">本地练习</span>
+            <span id="connectionStatus">正在连接</span>
+          </div>
+          <h2 id="roomStatusTitle">选龙入局</h2>
+          <p id="roomStatusText" class="stage-copy"></p>
+          <div id="roomSlots" class="room-slots"></div>
+        </div>
+      </section>
+
+      <section class="setup-grid">
+        <section class="panel config-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">整备</p>
+              <h2>挑龙形，选场景</h2>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <label class="field">
+              <span>昵称</span>
+              <input id="playerName" type="text" maxlength="18" placeholder="输入昵称" />
+            </label>
+            <label class="field">
+              <span>主色</span>
+              <input id="snakeColor" type="color" value="#5fd07f" />
+            </label>
+            <label class="field duo-setting">
+              <span>龙珠跳点</span>
+              <input id="foodInterval" type="number" min="10" max="60" />
+            </label>
+            <label class="field duo-setting">
+              <span>胜利分</span>
+              <input id="scoreLimit" type="number" min="18" max="60" />
+            </label>
+          </div>
+
+          <div class="selector-block">
+            <div class="selector-head">
+              <div>
+                <h3>龙形</h3>
+                <p id="styleSummary" class="selector-summary"></p>
+              </div>
+            </div>
+            <div id="snakeRail" class="card-rail snake-rail"></div>
+          </div>
+
+          <div class="selector-block">
+            <div class="selector-head">
+              <div>
+                <h3>场景</h3>
+                <p id="mapSummary" class="selector-summary"></p>
+              </div>
+            </div>
+            <div id="mapRail" class="card-rail map-rail"></div>
+          </div>
+
+          <div class="selector-row">
+            <div class="selector-col duo-only">
+              <div class="selector-head compact">
+                <h3>主动技能</h3>
+                <p id="abilitySummary" class="selector-summary"></p>
+              </div>
+              <div id="abilityRail" class="chip-rail"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel action-panel">
+          <div class="panel-head">
+            <div>
+              <h2>开始游戏</h2>
+            </div>
+          </div>
+
+          <div class="action-stack">
+            <button id="startSingleBtn" class="primary-btn" type="button">开始单人练习</button>
+
+            <div class="duo-actions">
+              <button id="quickMatchBtn" class="primary-btn" type="button">在线匹配</button>
+              <button id="cancelMatchBtn" class="ghost-btn" type="button">取消匹配</button>
+              <button id="createRoomBtn" class="secondary-btn" type="button">创建房间</button>
+              <button id="readyBtn" class="ghost-btn" type="button">准备</button>
+              <div class="join-row">
+                <input id="joinCode" type="text" maxlength="5" placeholder="房间号" />
+                <button id="joinRoomBtn" class="secondary-btn" type="button">加入</button>
+              </div>
+              <button id="startGameBtn" class="primary-btn" type="button">开始对战</button>
+              <button id="leaveRoomBtn" class="ghost-btn" type="button">离开房间</button>
+            </div>
+          </div>
+
+          <div class="guide-inline" id="guidePanel">
+            <button class="guide-toggle" id="guideToggle" type="button">
+              <span>游戏操作指南</span>
+              <span class="guide-arrow" id="guideArrow">▼</span>
+            </button>
+            <div class="guide-body hidden" id="guideBody">
+              <div class="guide-section">
+                <h4>基本操作</h4>
+                <p><strong>方向键 / WASD</strong> — 控制移动方向</p>
+                <p><strong>空格键</strong> — 单人模式暂停 / 双人模式释放技能</p>
+                <p><strong>E 键</strong> — 释放技能（双人模式）</p>
+                <p><strong>Shift</strong> — 冲刺加速（双人模式，消耗冲刺条）</p>
+              </div>
+              <div class="guide-section">
+                <h4>主动技能</h4>
+                <p><strong>时停脉冲</strong> — 冻结对手 5 回合，打断对线节奏</p>
+                <p><strong>龙尾再生</strong> — 立刻长出 3 节，稳分或反扑</p>
+                <p><strong>引力吞食</strong> — 把食物拉到自己附近，改变抢食路线</p>
+                <p><strong>虚相穿梭</strong> — 4 回合内可穿越蛇身和障碍</p>
+              </div>
+              <div class="guide-section">
+                <h4>游戏规则</h4>
+                <p>吃到龙珠增加长度，撞到边界/障碍/蛇身会损失长度</p>
+                <p>双人模式：先达到胜利分数或对手长度归零即获胜</p>
+                <p>能量裂隙：战场定期刷新，拾取可回复冲刺条和缩短技能冷却</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="lobby-grid">
+        <article class="panel lobby-panel">
+          <div class="panel-head compact">
+            <div>
+              <h2>开放房间</h2>
+            </div>
+          </div>
+          <div id="openRoomsList" class="card-list"></div>
+        </article>
+
+        <article class="panel lobby-panel">
+          <div class="panel-head compact">
+            <div>
+              <h2>正在对战</h2>
+            </div>
+          </div>
+          <div id="liveRoomsList" class="card-list"></div>
+        </article>
+      </section>
+
+      <section class="history-grid">
+        <article class="panel lobby-panel">
+          <div class="panel-head compact">
+            <div>
+              <h2>单人记录</h2>
+            </div>
+          </div>
+          <div id="singleMatchesList" class="card-list"></div>
+        </article>
+
+        <article class="panel lobby-panel duo-only">
+          <div class="panel-head compact">
+            <div>
+              <h2>双人对战记录</h2>
+            </div>
+          </div>
+          <div id="recentMatchesList" class="card-list"></div>
+        </article>
+      </section>
+    </main>
+
+    <section id="playScreen" class="play-screen hidden">
+      <canvas id="gameCanvas"></canvas>
+      <div class="screen-shader"></div>
+
+      <div class="play-overlay">
+        <div class="play-top">
+          <section id="scoreboard" class="scoreboard scoreboard-top"></section>
+
+          <section class="radar-panel-minimal">
+            <div class="radar-top-actions">
+              <button id="playExitBtn" class="ghost-btn small-btn" type="button">返回</button>
+              <button id="fullscreenBtn" class="ghost-btn small-btn" type="button">全屏</button>
+            </div>
+            <canvas id="miniCanvas" width="260" height="260"></canvas>
+          </section>
+        </div>
+      </div>
+
+      <div id="resultOverlay" class="result-overlay hidden">
+        <div class="panel result-card">
+          <p class="eyebrow">结算</p>
+          <h2 id="resultTitle">本局结束</h2>
+          <p id="resultText">准备下一局。</p>
+          <div class="result-actions">
+            <button id="playAgainBtn" class="primary-btn" type="button">再来一局</button>
+            <button id="returnLobbyBtn" class="secondary-btn" type="button">回到房间</button>
+            <button id="backToMenuBtn" class="ghost-btn" type="button">返回首页</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="legacy-hidden" aria-hidden="true">
+        <span id="boardTitle"></span>
+        <span id="eventText"></span>
+        <span id="tickText"></span>
+        <span id="feedTitle"></span>
+        <span id="feedHint"></span>
+        <div id="feedList"></div>
+        <span id="hudMode"></span>
+        <span id="hudRoomCode"></span>
+        <span id="mapName"></span>
+        <span id="matchStatus"></span>
+        <span id="miniLabel"></span>
+        <span id="hudRuleText"></span>
+      </div>
+    </section>
+
+    <div class="legacy-hidden" aria-hidden="true">
+      <div id="sizeRail"></div>
+      <p id="sizeSummary"></p>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
